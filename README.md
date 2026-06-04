@@ -1,16 +1,85 @@
-# React + Vite
+# Portfolio — ZAHID MONDAL
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Live Site: https://my-portfolio-three-chi-29.vercel.app/
 
-Currently, two official plugins are available:
+A professional, responsive portfolio built with React, Vite and Tailwind CSS to showcase projects, skills, and contact information.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**About**
 
-## React Compiler
+I am a full-stack developer who builds clean, accessible, and performant web experiences. This repository contains my personal portfolio site showing selected projects, a skills section, an interactive gallery, and a contact form.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Built With**
+- React
+- Vite
+- Tailwind CSS
+- PostCSS
 
-## Expanding the ESLint configuration
+**Highlights & Features**
+- Responsive layout with accessible navigation (`Navbar.jsx`).
+- Projects gallery and masonry layouts (`Gallery.jsx`, `MasonryGallery.jsx`).
+- Animated UI components and typewriter effects (`TextType.jsx`, animated UI in `src/components/ui`).
+- Skills section with slider (`SkillsSlider.jsx`).
+- Contact form for direct messages (`ContactForm.jsx`).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**Quick Demo**
+- Live: https://my-portfolio-three-chi-29.vercel.app/
+
+**Run Locally**
+
+1. Clone the repo
+
+```bash
+git clone <your-repo-url>
+cd my-react-portfolio
+```
+
+2. Install dependencies
+
+```bash
+npm install
+```
+
+3. Start development server
+
+```bash
+npm run dev
+```
+
+4. Build for production
+
+```bash
+npm run build
+npm run preview
+```
+
+**Project Structure (key files)**
+- `src/` — source files and components
+- `src/components/` — UI components (Gallery, Skills, ContactForm, Navbar, etc.)
+- `index.html`, `vite.config.js` — Vite entry and config
+- `tailwind.config.js`, `postcss.config.js` — styling pipeline
+
+**Deployment**
+
+This site is deployed to Vercel. To redeploy, connect your Git repository to Vercel and push changes to your production branch.
+
+**Customizing**
+- Replace the placeholder name at the top of this file with your real name.
+- Update content in `src/components` (About, Projects list, Contact) to reflect your real projects and contact methods.
+- Add screenshots or an `assets` folder and reference them from `README.md` if you want visual previews.
+
+**Contact**
+
+Prefer email? Add a contact address here, or link your social profiles.
+
+**License**
+
+This repository is available under the MIT License. Replace or update this section if you prefer a different license.
+
+---
+
+If you'd like, I can:
+- replace the placeholder name with your real name,
+- add a projects list with links and short descriptions (I can scan `src/` to suggest entries), or
+- add badges and a screenshot section to the README.
+
+Updated files: [README.md](README.md)
