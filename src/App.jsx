@@ -3,14 +3,84 @@ import { useInView, useMotionValueEvent, useScroll } from 'framer-motion'
 import { AnimatePresence, motion } from "framer-motion";
 import styled from 'styled-components';
 import './App.css'
+import AnimatedContent from './components/AnimatedContent';
 import TiltedCard from './components/TiltedCard';
 import SkillsSlider from './components/SkillsSlider';
 import MasonryGallery from './components/MasonryGallery';
 import ShaderBackground from './components/ui/shader-background';
 import { Typewriter } from './components/ui/typewriter-text';
 import { AnimatedText } from './components/ui/animated-underline-text-one';
+import erpDashboardImage from './assets/1785788396257.jpg';
+import erpLoginImage from './assets/1785788396371.jpg';
 
-const ProjectCardWithTilt = ({ imageSrc, altText, title, description, tech, liveLink, githubLink, isFlipped, onFlip }) => {
+const MotionDiv = motion.div;
+const MotionNav = motion.nav;
+
+const ProjectAction = ({ href, children, className }) => {
+  const isAvailable = Boolean(href && href !== '#');
+
+  if (!isAvailable) {
+    return (
+      <span className={`${className} btn-disabled`} aria-disabled="true" onClick={(e) => e.stopPropagation()}>
+        {children}
+      </span>
+    );
+  }
+
+  return (
+    <a href={href} className={className} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>
+      {children}
+    </a>
+  );
+};
+
+const ProjectPreview = ({ imageSrc, images = [], altText, title }) => {
+  if (images.length > 1) {
+    return (
+      <div className="project-image-collage" aria-label={`${title} screenshots`}>
+        {images.map((image, index) => (
+          <img
+            key={image.src}
+            src={image.src}
+            alt={image.alt}
+            className={`project-image-collage__img project-image-collage__img--${index === 0 ? 'primary' : 'secondary'}`}
+            loading="lazy"
+          />
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <TiltedCard
+      imageSrc={imageSrc}
+      altText={altText}
+      captionText={title}
+      containerHeight="100%"
+      imageHeight="100%"
+      imageWidth="100%"
+      scaleOnHover={1}
+      rotateAmplitude={0}
+      showMobileWarning={false}
+      showTooltip={false}
+    />
+  );
+};
+
+const ProjectCardWithTilt = ({
+  imageSrc,
+  images,
+  altText,
+  title,
+  description,
+  tech,
+  liveLink,
+  githubLink,
+  liveLabel = 'Live Demo',
+  githubLabel = 'GitHub',
+  isFlipped,
+  onFlip,
+}) => {
   const [isHovering, setIsHovering] = useState(false);
   const [cursorHintPos, setCursorHintPos] = useState({ x: 24, y: 24 });
 
@@ -39,7 +109,7 @@ const ProjectCardWithTilt = ({ imageSrc, altText, title, description, tech, live
         }
       }}
     >
-      <motion.div
+      <MotionDiv
         className="project-card-inner"
         animate={{ rotateY: isFlipped ? 180 : 0 }}
         transition={{ duration: 0.55, ease: 'easeInOut' }}
@@ -48,18 +118,7 @@ const ProjectCardWithTilt = ({ imageSrc, altText, title, description, tech, live
         }}
       >
         <div className="project-card-face project-card-front">
-          <TiltedCard
-            imageSrc={imageSrc}
-            altText={altText}
-            captionText={title}
-            containerHeight="100%"
-            imageHeight="100%"
-            imageWidth="100%"
-            scaleOnHover={1}
-            rotateAmplitude={0}
-            showMobileWarning={false}
-            showTooltip={false}
-          />
+          <ProjectPreview imageSrc={imageSrc} images={images} altText={altText} title={title} />
           <div className="project-front-title">
             <h3>{title}</h3>
           </div>
@@ -73,12 +132,12 @@ const ProjectCardWithTilt = ({ imageSrc, altText, title, description, tech, live
               {tech.map((t, i) => <span key={i}>{t}</span>)}
             </div>
             <div className="project-links">
-              <a href={liveLink} className="btn btn-small" onClick={(e) => e.stopPropagation()}>Live Demo</a>
-              <a href={githubLink} className="btn btn-small btn-outline" onClick={(e) => e.stopPropagation()}>GitHub</a>
+              <ProjectAction href={liveLink} className="btn btn-small">{liveLabel}</ProjectAction>
+              <ProjectAction href={githubLink} className="btn btn-small btn-outline">{githubLabel}</ProjectAction>
             </div>
           </div>
         </div>
-      </motion.div>
+      </MotionDiv>
 
       <span
         className={`project-cursor-hint ${isHovering ? 'is-visible' : ''}`}
@@ -347,7 +406,7 @@ const HeroButton = ({ href, $variant = 'primary', children, ...rest }) => (
 );
 
 const ABOUT_STATS = [
-  { value: 10, label: 'Projects Completed', icon: 'fas fa-diagram-project', cardClass: 'stat-projects' },
+  { value: 11, label: 'Projects Completed', icon: 'fas fa-diagram-project', cardClass: 'stat-projects' },
   { value: 3, label: 'Internship', icon: 'fas fa-briefcase', cardClass: 'stat-internships' },
   { value: 8, label: 'Tools & Frameworks', icon: 'fas fa-screwdriver-wrench', cardClass: 'stat-tools' },
   { value: 1, label: 'Hackathon Participant', icon: 'fas fa-trophy', cardClass: 'stat-hackathon' },
@@ -357,6 +416,21 @@ const ABOUT_STATS = [
 const PROJECT_PREVIEW_LIMIT = 4;
 
 const PROJECTS = [
+  {
+    imageSrc: erpDashboardImage,
+    images: [
+      { src: erpDashboardImage, alt: 'Internship ERP monthly admissions dashboard' },
+      { src: erpLoginImage, alt: 'Internship ERP secure login screen' },
+    ],
+    altText: 'Internship ERP CRM screenshots',
+    title: 'Internship ERP Project',
+    description: 'Private CRM for admissions operations, counsellor and manager workflows, task and follow-up tracking, notifications, payments, incentives, and activity auditing.',
+    tech: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'JWT authentication'],
+    liveLink: '',
+    githubLink: '',
+    liveLabel: 'Private Demo',
+    githubLabel: 'Private Repo',
+  },
   {
     imageSrc: '/projects/extension.jpg',
     altText: 'Chrome extension',
@@ -429,6 +503,17 @@ const initialContactForm = {
   message: '',
 };
 
+const sectionRevealProps = {
+  distance: 110,
+  direction: 'vertical',
+  duration: 0.9,
+  ease: 'power3.out',
+  initialOpacity: 0,
+  animateOpacity: true,
+  scale: 0.96,
+  threshold: 0.18,
+};
+
 const AboutStatCard = ({ value, label, icon, cardClass, index }) => {
   const [count, setCount] = useState(0);
   const cardRef = useRef(null);
@@ -456,7 +541,7 @@ const AboutStatCard = ({ value, label, icon, cardClass, index }) => {
   }, [isInView, value, index]);
 
   return (
-    <motion.div
+    <MotionDiv
       ref={cardRef}
       className={`stat ${cardClass}`}
       initial={{ opacity: 0, y: 24, scale: 0.95 }}
@@ -469,7 +554,7 @@ const AboutStatCard = ({ value, label, icon, cardClass, index }) => {
       </div>
       <h3>{count}+</h3>
       <p>{label}</p>
-    </motion.div>
+    </MotionDiv>
   );
 };
 
@@ -592,7 +677,7 @@ function App() {
 
   return (
     <>
-      <motion.nav
+      <MotionNav
         className="navbar"
         animate={{
           y: hidden ? -140 : 0,
@@ -628,62 +713,59 @@ function App() {
             <span className="bar"></span>
           </button>
         </div>
-      </motion.nav>
+      </MotionNav>
 
       <section id="home" className="hero">
         <div className="hero-background">
           <ShaderBackground />
         </div>
-        <div className="hero-container">
-          <div className="hero-content">
-            <h1 className="hero-title">
-              <div className="hero-heading">
-                <div className="hero-intro">Hi, I'm</div>
-                <div className="hero-name">
-                  <Typewriter
-                    className="highlight"
-                    text={["Zahid Mondal"]}
-                    speed={160}
-                    startDelay={650}
-                    cursor="_"
-                    loop={false}
-                  />
+        <AnimatedContent className="section-reveal hero-reveal" {...sectionRevealProps} distance={80} threshold={0.05} delay={0.1}>
+          <div className="hero-container">
+            <div className="hero-content">
+              <h1 className="hero-title">
+                <div className="hero-heading">
+                  <div className="hero-intro">Hi, I'm</div>
+                  <div className="hero-name">
+                    <Typewriter
+                      className="highlight"
+                      text={["Zahid Mondal"]}
+                      speed={160}
+                      startDelay={650}
+                      cursor="_"
+                      loop={false}
+                    />
+                  </div>
                 </div>
+              </h1>
+              <div className="hero-subtitle hero-subtitle--animated">
+                <AnimatedText text="Web Developer & AI/ML Learner" />
               </div>
-            </h1>
-            <div className="hero-subtitle hero-subtitle--animated">
-              <AnimatedText text="Web Developer & AI/ML Learner" />
+              <p className="hero-description">
+                CSE student at Adamas University. I build clean, user-friendly websites and I'm exploring AI/ML to combine creativity with problem solving.
+              </p>
+              <div className="hero-buttons">
+                <HeroButton href="#projects" $variant="primary">View My Work</HeroButton>
+                <HeroButton href="#contact" $variant="success">Get In Touch</HeroButton>
+                <HeroButton href="/projects/Resume_Updated_9-11-2025.pdf" $variant="accent" target="_blank" rel="noreferrer">My Resume</HeroButton>
+              </div>
             </div>
-            <p className="hero-description">
-              CSE student at Adamas University. I build clean, user-friendly websites and I'm exploring AI/ML to combine creativity with problem solving.
-            </p>
-            <div className="hero-buttons">
-              <HeroButton href="#projects" $variant="primary">View My Work</HeroButton>
-              <HeroButton href="#contact" $variant="success">Get In Touch</HeroButton>
-              <HeroButton href="/projects/Resume_Updated_9-11-2025.pdf" $variant="accent" target="_blank" rel="noreferrer">My Resume</HeroButton>
-            </div>
-          </div>
-          <div className="hero-image">
-            <div className="profile-rings-wrapper">
-              <img src="/photo/Picsart_25-12-29_01-18-55-794.png" alt="Zahid Mondal" className="profile-image"/>
+            <div className="hero-image">
+              <div className="profile-rings-wrapper">
+                <img src="/photo/Picsart_25-12-29_01-18-55-794.png" alt="Zahid Mondal" className="profile-image"/>
+              </div>
             </div>
           </div>
-        </div>
+        </AnimatedContent>
       </section>
 
       <section id="about" className="about">
         <div className="about-glow about-glow-1" aria-hidden="true"></div>
         <div className="about-glow about-glow-2" aria-hidden="true"></div>
-        <div className="container">
-          <motion.h2
-            className="section-title about-title"
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.55, ease: 'easeOut' }}
-          >
+        <AnimatedContent className="section-reveal" {...sectionRevealProps}>
+          <div className="container">
+          <h2 className="section-title about-title">
             About Me
-          </motion.h2>
+          </h2>
           <div className="about-content">
             <div className="about-text">
               <p className="about-copy">
@@ -706,68 +788,79 @@ function App() {
               </div>
             </div>
           </div>
-        </div>
+          </div>
+        </AnimatedContent>
       </section>
 
       <section id="skills" className="skills">
-        <div className="container">
-          <h2 className="section-title">My Skills</h2>
-          <SkillsSlider />
-        </div>
+        <AnimatedContent className="section-reveal" {...sectionRevealProps}>
+          <div className="container">
+            <h2 className="section-title">My Skills</h2>
+            <SkillsSlider />
+          </div>
+        </AnimatedContent>
       </section>
 
       <section id="projects" className="projects">
-        <div className="container">
-          <h2 className="section-title">My Projects</h2>
-          <motion.div className="projects-grid" layout>
-            <AnimatePresence initial={false}>
-              {visibleProjects.map((project, index) => (
-                <motion.div
-                  key={project.title}
-                  layout
-                  initial={{ opacity: 0, y: 18, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -16, scale: 0.98 }}
-                  transition={{ duration: 0.35, ease: 'easeOut', delay: index * 0.05 }}
-                >
-                  <ProjectCardWithTilt
-                    imageSrc={project.imageSrc}
-                    altText={project.altText}
-                    title={project.title}
-                    description={project.description}
-                    tech={project.tech}
-                    liveLink={project.liveLink}
-                    githubLink={project.githubLink}
-                    isFlipped={Boolean(flippedProjects[project.title])}
-                    onFlip={() => toggleProjectFlip(project.title)}
-                  />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+        <AnimatedContent className="section-reveal" {...sectionRevealProps}>
+          <div className="container">
+            <h2 className="section-title">My Projects</h2>
+            <MotionDiv className="projects-grid" layout>
+              <AnimatePresence initial={false}>
+                {visibleProjects.map((project, index) => (
+                  <MotionDiv
+                    key={project.title}
+                    layout
+                    initial={{ opacity: 0, y: 18, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -16, scale: 0.98 }}
+                    transition={{ duration: 0.35, ease: 'easeOut', delay: index * 0.05 }}
+                  >
+                    <ProjectCardWithTilt
+                      imageSrc={project.imageSrc}
+                      images={project.images}
+                      altText={project.altText}
+                      title={project.title}
+                      description={project.description}
+                      tech={project.tech}
+                      liveLink={project.liveLink}
+                      githubLink={project.githubLink}
+                      liveLabel={project.liveLabel}
+                      githubLabel={project.githubLabel}
+                      isFlipped={Boolean(flippedProjects[project.title])}
+                      onFlip={() => toggleProjectFlip(project.title)}
+                    />
+                  </MotionDiv>
+                ))}
+              </AnimatePresence>
+            </MotionDiv>
 
-          {hasMoreProjects && (
-            <div className="projects-toggle-wrap">
-              <button
-                type="button"
-                className="btn btn-primary view-all-projects-btn"
-                onClick={toggleProjectVisibility}
-              >
-                {showAllProjects ? 'Show Less' : 'View All Projects'}
-              </button>
-            </div>
-          )}
-        </div>
+            {hasMoreProjects && (
+              <div className="projects-toggle-wrap">
+                <button
+                  type="button"
+                  className="btn btn-primary view-all-projects-btn"
+                  onClick={toggleProjectVisibility}
+                >
+                  {showAllProjects ? 'Show Less' : 'View All Projects'}
+                </button>
+              </div>
+            )}
+          </div>
+        </AnimatedContent>
       </section>
 
       <section id="gallery" className="gallery">
-        <div className="container">
-          <MasonryGallery />
-        </div>
+        <AnimatedContent className="section-reveal" {...sectionRevealProps}>
+          <div className="container">
+            <MasonryGallery />
+          </div>
+        </AnimatedContent>
       </section>
 
       <section id="contact" className="contact">
-        <div className="container">
+        <AnimatedContent className="section-reveal" {...sectionRevealProps}>
+          <div className="container">
           <h2 className="section-title">Get In Touch</h2>
           <div className="contact-content">
             <div className="contact-info">
@@ -829,7 +922,8 @@ function App() {
               </button>
             </form>
           </div>
-        </div>
+          </div>
+        </AnimatedContent>
       </section>
 
       <footer className="footer">
