@@ -168,12 +168,7 @@ export default function MasonryGallery() {
 
   return (
     <div className="masonry-wrap">
-      <div className="masonry-header">
-        <div className="masonry-copy">
-          <h2 className="masonry-title">Gallery</h2>
-          <p className="masonry-sub">Explore snapshots of my work, achievements, and memorable experiences</p>
-        </div>
-
+      <div className="masonry-toolbar">
         <svg className="gallery-scroll-progress" width="80" height="80" viewBox="0 0 100 100" role="img" aria-label="Gallery scroll progress">
           <circle cx="50" cy="50" r="30" pathLength="1" className="bg" />
           <MotionCircle

@@ -27,12 +27,12 @@
   flex-shrink: 0;
   width: 296px;
   padding: 1.6rem 1.35rem;
-  border-radius: 16px;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+  border-radius: 8px;
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.9), rgba(9, 16, 31, 0.72));
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 12px 30px rgba(3, 7, 18, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 38px rgba(1, 6, 18, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.09);
   transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, opacity 0.55s ease;
   opacity: 0;
   transform: translateY(18px) scale(0.98);
@@ -45,8 +45,8 @@
 
 .skill-card:hover {
   transform: translateY(-10px) scale(1.03);
-  box-shadow: 0 18px 38px rgba(3, 7, 18, 0.42), 0 0 22px rgba(56, 189, 248, 0.22);
-  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 24px 55px rgba(1, 6, 18, 0.52), 0 0 24px rgba(34, 211, 238, 0.14);
+  border-color: rgba(255, 255, 255, 0.26);
 }
 
 .skill-card-head {
@@ -59,7 +59,7 @@
 .skill-category-icon {
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -98,7 +98,7 @@
 
 .skill-name {
   font-size: 0.9rem;
-  color: #e5e7eb;
+  color: #cbd5e1;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -122,8 +122,8 @@
   padding: 0.2rem 0.5rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #e5e7eb;
-  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .skill-level.level-advanced {
@@ -143,10 +143,10 @@
 
 .skill-bar {
   height: 10px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.105);
   border-radius: 999px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .skill-progress {
@@ -163,27 +163,27 @@
 
 .theme-programming .skill-category-icon,
 .theme-programming .skill-progress {
-  background: linear-gradient(90deg, #38bdf8, #2563eb);
+  background: linear-gradient(90deg, #22d3ee, #0ea5e9);
 }
 
 .theme-ai .skill-category-icon,
 .theme-ai .skill-progress {
-  background: linear-gradient(90deg, #14b8a6, #0d9488);
+  background: linear-gradient(90deg, #34d399, #14b8a6);
 }
 
 .theme-web .skill-category-icon,
 .theme-web .skill-progress {
-  background: linear-gradient(90deg, #f97316, #ef4444);
+  background: linear-gradient(90deg, #fbbf24, #f97316);
 }
 
 .theme-backend .skill-category-icon,
 .theme-backend .skill-progress {
-  background: linear-gradient(90deg, #a855f7, #6d28d9);
+  background: linear-gradient(90deg, #ec4899, #8b5cf6);
 }
 
 .theme-soft .skill-category-icon,
 .theme-soft .skill-progress {
-  background: linear-gradient(90deg, #22c55e, #16a34a);
+  background: linear-gradient(90deg, #94a3b8, #22d3ee);
 }
 
 @media (max-width: 900px) {

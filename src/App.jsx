@@ -762,10 +762,15 @@ function App() {
         <div className="about-glow about-glow-1" aria-hidden="true"></div>
         <div className="about-glow about-glow-2" aria-hidden="true"></div>
         <AnimatedContent className="section-reveal" {...sectionRevealProps}>
-          <div className="container">
-          <h2 className="section-title about-title">
-            About Me
-          </h2>
+          <div className="container section-container">
+          <header className="section-header">
+            <h2 className="section-title about-title">
+              About Me
+            </h2>
+            <p className="section-subtitle">
+              A quick look at who I am, what I build, and where I am growing.
+            </p>
+          </header>
           <div className="about-content">
             <div className="about-text">
               <p className="about-copy">
@@ -794,8 +799,13 @@ function App() {
 
       <section id="skills" className="skills">
         <AnimatedContent className="section-reveal" {...sectionRevealProps}>
-          <div className="container">
-            <h2 className="section-title">My Skills</h2>
+          <div className="container section-container">
+            <header className="section-header">
+              <h2 className="section-title">My Skills</h2>
+              <p className="section-subtitle">
+                Tools and technologies I use to turn ideas into working products.
+              </p>
+            </header>
             <SkillsSlider />
           </div>
         </AnimatedContent>
@@ -803,8 +813,13 @@ function App() {
 
       <section id="projects" className="projects">
         <AnimatedContent className="section-reveal" {...sectionRevealProps}>
-          <div className="container">
-            <h2 className="section-title">My Projects</h2>
+          <div className="container section-container">
+            <header className="section-header">
+              <h2 className="section-title">My Projects</h2>
+              <p className="section-subtitle">
+                Selected builds that show my development practice and problem solving.
+              </p>
+            </header>
             <MotionDiv className="projects-grid" layout>
               <AnimatePresence initial={false}>
                 {visibleProjects.map((project, index) => (
@@ -852,7 +867,13 @@ function App() {
 
       <section id="gallery" className="gallery">
         <AnimatedContent className="section-reveal" {...sectionRevealProps}>
-          <div className="container">
+          <div className="container section-container">
+            <header className="section-header">
+              <h2 className="section-title">Gallery</h2>
+              <p className="section-subtitle">
+                Explore snapshots of my work, achievements, and memorable experiences.
+              </p>
+            </header>
             <MasonryGallery />
           </div>
         </AnimatedContent>
@@ -860,8 +881,13 @@ function App() {
 
       <section id="contact" className="contact">
         <AnimatedContent className="section-reveal" {...sectionRevealProps}>
-          <div className="container">
-          <h2 className="section-title">Get In Touch</h2>
+          <div className="container section-container">
+          <header className="section-header">
+            <h2 className="section-title">Get In Touch</h2>
+            <p className="section-subtitle">
+              Have an opportunity, idea, or collaboration in mind? Let's talk.
+            </p>
+          </header>
           <div className="contact-content">
             <div className="contact-info">
               <h3>Let's work together!</h3>
