@@ -32,7 +32,7 @@ img {
 
 html {
     scroll-behavior: smooth;
-    background-color: var(--portfolio-bg);
+    background-color: #050812;
     overflow-x: hidden;
     font-size: 16px;
 }
@@ -44,8 +44,7 @@ body {
     overflow-x: hidden;
     position: relative;
     min-height: 100vh;
-    background:
-        linear-gradient(180deg, #111531 0%, var(--portfolio-bg) 24%, #060914 100%);
+    background: #050812;
 }
 
 @keyframes typewriterCursorPulse {
@@ -2891,6 +2890,55 @@ html.lenis body {
     .contact-form {
         padding: 1.25rem;
     }
+}
+
+/* Fixed Particles background for all non-hero sections */
+.site-particles-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    background: #050812;
+}
+
+/* Keep Hero completely above the Particles background with its original background */
+.hero {
+    z-index: 2;
+}
+
+/* Remove previous backgrounds from all non-hero sections so Particles shows through */
+.about,
+.skills,
+.projects,
+.gallery,
+.contact {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    z-index: 1;
+}
+
+.about::before,
+.skills::before,
+.projects::before,
+.gallery::before,
+.contact::before {
+    content: none !important;
+    display: none !important;
+}
+
+.about-glow {
+    display: none !important;
+}
+
+.footer {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

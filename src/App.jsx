@@ -9,6 +9,7 @@ import TiltedCard from './components/TiltedCard';
 import SkillsSlider from './components/SkillsSlider';
 import MasonryGallery from './components/MasonryGallery';
 import ShaderBackground from './components/ui/shader-background';
+import Particles from './components/Particles';
 import { Typewriter } from './components/ui/typewriter-text';
 import { AnimatedText } from './components/ui/animated-underline-text-one';
 import erpDashboardImage from './assets/1785788396257.jpg';
@@ -691,6 +692,20 @@ function App() {
 
   return (
     <>
+      <div className="site-particles-bg" aria-hidden="true">
+        <Particles
+          particleColors={['#ffffff', '#e2e8f0', '#fbbf24', '#22d3ee']}
+          particleCount={200}
+          particleSpread={10}
+          speed={0.1}
+          particleBaseSize={100}
+          glow={0.5}
+          twinkle={0.3}
+          moveParticlesOnHover
+          hoverEffect="parallax"
+        />
+      </div>
+
       <MotionNav
         className="navbar"
         animate={{
