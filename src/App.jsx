@@ -1035,7 +1035,7 @@ function App() {
           </header>
           <div className="contact-content">
             <div className="contact-info">
-              <h3>Let's work together!</h3>
+              <h3>Let's work <span>together!</span></h3>
               <p>I'm always interested in new opportunities and exciting projects. Feel free to reach out!</p>
               <div className="contact-details">
                 <div className="contact-item">
@@ -1059,29 +1059,25 @@ function App() {
               </div>
             </div>
             <form className="contact-form" id="contactForm" onSubmit={handleContactSubmit}>
-              <div className="form-control">
-                <input type="text" name="name" placeholder=" " required value={contactForm.name} onChange={handleContactInputChange} />
-                <label>
-                  <span style={{transitionDelay: '0ms'}}>Y</span><span style={{transitionDelay: '50ms'}}>o</span><span style={{transitionDelay: '100ms'}}>u</span><span style={{transitionDelay: '150ms'}}>r</span><span style={{transitionDelay: '200ms'}}> </span><span style={{transitionDelay: '250ms'}}>N</span><span style={{transitionDelay: '300ms'}}>a</span><span style={{transitionDelay: '350ms'}}>m</span><span style={{transitionDelay: '400ms'}}>e</span>
-                </label>
+              <div className="form-control contact-field">
+                <i className="fas fa-user" aria-hidden="true"></i>
+                <label className="contact-field-label" htmlFor="contact-name">Your Name</label>
+                <input id="contact-name" type="text" name="name" placeholder="Your Name" autoComplete="name" required value={contactForm.name} onChange={handleContactInputChange} />
               </div>
-              <div className="form-control">
-                <input type="email" name="email" placeholder=" " required value={contactForm.email} onChange={handleContactInputChange} />
-                <label>
-                  <span style={{transitionDelay: '0ms'}}>Y</span><span style={{transitionDelay: '50ms'}}>o</span><span style={{transitionDelay: '100ms'}}>u</span><span style={{transitionDelay: '150ms'}}>r</span><span style={{transitionDelay: '200ms'}}> </span><span style={{transitionDelay: '250ms'}}>E</span><span style={{transitionDelay: '300ms'}}>m</span><span style={{transitionDelay: '350ms'}}>a</span><span style={{transitionDelay: '400ms'}}>i</span><span style={{transitionDelay: '450ms'}}>l</span>
-                </label>
+              <div className="form-control contact-field">
+                <i className="fas fa-envelope" aria-hidden="true"></i>
+                <label className="contact-field-label" htmlFor="contact-email">Your Email</label>
+                <input id="contact-email" type="email" name="email" placeholder="Your Email" autoComplete="email" required value={contactForm.email} onChange={handleContactInputChange} />
               </div>
-              <div className="form-control">
-                <input type="text" name="subject" placeholder=" " required value={contactForm.subject} onChange={handleContactInputChange} />
-                <label>
-                  <span style={{transitionDelay: '0ms'}}>S</span><span style={{transitionDelay: '50ms'}}>u</span><span style={{transitionDelay: '100ms'}}>b</span><span style={{transitionDelay: '150ms'}}>j</span><span style={{transitionDelay: '200ms'}}>e</span><span style={{transitionDelay: '250ms'}}>c</span><span style={{transitionDelay: '300ms'}}>t</span>
-                </label>
+              <div className="form-control contact-field">
+                <i className="fas fa-comment-dots" aria-hidden="true"></i>
+                <label className="contact-field-label" htmlFor="contact-subject">Subject</label>
+                <input id="contact-subject" type="text" name="subject" placeholder="Subject" required value={contactForm.subject} onChange={handleContactInputChange} />
               </div>
-              <div className="form-control">
-                <textarea name="message" placeholder=" " required value={contactForm.message} onChange={handleContactInputChange}></textarea>
-                <label>
-                  <span style={{transitionDelay: '0ms'}}>Y</span><span style={{transitionDelay: '50ms'}}>o</span><span style={{transitionDelay: '100ms'}}>u</span><span style={{transitionDelay: '150ms'}}>r</span><span style={{transitionDelay: '200ms'}}> </span><span style={{transitionDelay: '250ms'}}>M</span><span style={{transitionDelay: '300ms'}}>e</span><span style={{transitionDelay: '350ms'}}>s</span><span style={{transitionDelay: '400ms'}}>s</span><span style={{transitionDelay: '450ms'}}>a</span><span style={{transitionDelay: '500ms'}}>g</span><span style={{transitionDelay: '550ms'}}>e</span>
-                </label>
+              <div className="form-control contact-field contact-message-field">
+                <i className="fas fa-align-left" aria-hidden="true"></i>
+                <label className="contact-field-label" htmlFor="contact-message">Your Message</label>
+                <textarea id="contact-message" name="message" placeholder="Your Message" rows="3" required value={contactForm.message} onChange={handleContactInputChange}></textarea>
               </div>
               {contactStatus.message && (
                 <p className={`form-status form-status-${contactStatus.type}`} role="status">
@@ -1089,6 +1085,7 @@ function App() {
                 </p>
               )}
               <button type="submit" className="btn btn-primary" disabled={isSending}>
+                <i className="fas fa-paper-plane" aria-hidden="true"></i>
                 {isSending ? 'Sending...' : 'Send Message'}
               </button>
             </form>
