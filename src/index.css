@@ -2945,25 +2945,18 @@ html.lenis body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 3px 10px;
-    border-radius: 10px;
-    background: rgba(248, 250, 252, 0.94);
-    border: 1px solid rgba(251, 191, 36, 0.35);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.2s ease;
     text-decoration: none;
 }
 
 .nav-logo-link:hover {
     transform: scale(1.04);
-    border-color: rgba(251, 191, 36, 0.72);
-    box-shadow: 0 6px 22px rgba(251, 191, 36, 0.22);
 }
 
 .nav-logo-img {
-    height: 38px;
+    height: 50px;
     width: auto;
-    max-width: 112px;
+    max-width: 150px;
     object-fit: contain;
     display: block;
 }
@@ -3136,8 +3129,8 @@ html.lenis body {
 
 @media (max-width: 600px) {
     .nav-logo-img {
-        height: 32px;
-        max-width: 96px;
+        height: 40px;
+        max-width: 124px;
     }
 
     .project-workflow-step {
