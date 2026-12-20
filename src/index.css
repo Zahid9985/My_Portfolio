@@ -2638,20 +2638,118 @@ section {
 }
 
 .container {
-    width: min(100%, 1240px);
+    width: 100%;
+    max-width: none;
     margin: 0 auto;
-    padding-inline: clamp(16px, 3.4vw, 40px);
+    padding-inline: clamp(20px, 4.5vw, 72px);
 }
 
-.hero-container,
 .about-content,
+.skills-grid,
 .projects-grid,
+.gallery-container,
 .contact-content {
-    padding-inline: clamp(16px, 3.4vw, 40px);
+    width: 100%;
+    max-width: none;
+    padding-inline: 0;
+}
+
+.about-text {
+    width: 100%;
+}
+
+.projects-grid {
+    gap: clamp(1.25rem, 2.2vw, 2rem);
+}
+
+.contact-content {
+    gap: clamp(2rem, 5vw, 5rem);
 }
 
 .hero-container {
+    padding-inline: clamp(16px, 3.4vw, 40px);
     gap: clamp(2rem, 5vw, 6rem);
+}
+
+/* Lenis smooth scrolling integration */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+/* Projects bottom GitHub & Contact CTA */
+.projects-cta {
+    width: 100%;
+    max-width: 980px;
+    margin: clamp(3rem, 6vw, 5rem) auto 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.projects-cta-title {
+    font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--portfolio-text);
+    margin: 0;
+}
+
+.projects-cta-sub {
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    line-height: 1.7;
+    color: var(--portfolio-muted);
+    margin: 0;
+}
+
+.projects-cta-github {
+    color: var(--portfolio-gold);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.projects-cta-github:hover {
+    color: var(--portfolio-cyan);
+}
+
+.projects-cta-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 1.25rem;
+    border-radius: 999px;
+    border: 1px solid rgba(251, 191, 36, 0.42);
+    background: rgba(251, 191, 36, 0.1);
+    color: var(--portfolio-gold);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.projects-cta-contact:hover {
+    transform: translateY(-2px);
+    background: rgba(251, 191, 36, 0.2);
+    border-color: rgba(251, 191, 36, 0.72);
+    color: #fff;
 }
 
 .hero-heading,

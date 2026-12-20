@@ -1,121 +1,66 @@
-import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { motion, useReducedMotion } from 'framer-motion';
 
-gsap.registerPlugin(ScrollTrigger);
+const MotionDiv = motion.div;
 
 const AnimatedContent = ({
   children,
-  container,
-  distance = 100,
+  distance = 120,
   direction = 'vertical',
   reverse = false,
-  duration = 0.8,
-  ease = 'power3.out',
+  duration = 0.65,
+  ease = 'easeInOut',
   initialOpacity = 0,
   animateOpacity = true,
   scale = 1,
-  threshold = 0.1,
   delay = 0,
-  disappearAfter = 0,
-  disappearDuration = 0.5,
-  disappearEase = 'power3.in',
-  onComplete,
-  onDisappearanceComplete,
+  animateOnMount = false,
+  viewportAmount = 0.05,
   className = '',
   style,
   ...props
 }) => {
-  const ref = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
+  if (shouldReduceMotion) {
+    return (
+      <div className={className} style={style} {...props}>
+        {children}
+      </div>
+    );
+  }
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      gsap.set(el, { opacity: 1, visibility: 'visible', x: 0, y: 0, scale: 1 });
-      return undefined;
-    }
+  const axis = direction === 'horizontal' ? 'x' : 'y';
+  const offset = reverse ? -distance : distance;
 
-    let scrollerTarget = container || document.getElementById('snap-main-container') || null;
+  const initial = {
+    [axis]: offset,
+    opacity: animateOpacity ? initialOpacity : 1,
+    scale,
+  };
 
-    if (typeof scrollerTarget === 'string') {
-      scrollerTarget = document.querySelector(scrollerTarget);
-    }
-
-    const axis = direction === 'horizontal' ? 'x' : 'y';
-    const offset = reverse ? -distance : distance;
-    const startPct = (1 - threshold) * 100;
-
-    gsap.set(el, {
-      [axis]: offset,
-      scale,
-      opacity: animateOpacity ? initialOpacity : 1,
-      visibility: 'visible',
-    });
-
-    const tl = gsap.timeline({
-      paused: true,
-      delay,
-      onComplete: () => {
-        onComplete?.();
-        if (disappearAfter > 0) {
-          gsap.to(el, {
-            [axis]: reverse ? distance : -distance,
-            scale: 0.8,
-            opacity: animateOpacity ? initialOpacity : 0,
-            delay: disappearAfter,
-            duration: disappearDuration,
-            ease: disappearEase,
-            onComplete: () => onDisappearanceComplete?.(),
-          });
-        }
-      },
-    });
-
-    tl.to(el, {
-      [axis]: 0,
-      scale: 1,
-      opacity: 1,
+  const target = {
+    [axis]: 0,
+    opacity: 1,
+    scale: 1,
+    transition: {
       duration,
       ease,
-    });
-
-    const st = ScrollTrigger.create({
-      trigger: el,
-      scroller: scrollerTarget,
-      start: `top ${startPct}%`,
-      once: true,
-      onEnter: () => tl.play(),
-    });
-
-    return () => {
-      st.kill();
-      tl.kill();
-    };
-  }, [
-    container,
-    distance,
-    direction,
-    reverse,
-    duration,
-    ease,
-    initialOpacity,
-    animateOpacity,
-    scale,
-    threshold,
-    delay,
-    disappearAfter,
-    disappearDuration,
-    disappearEase,
-    onComplete,
-    onDisappearanceComplete,
-  ]);
+      delay,
+    },
+  };
 
   return (
-    <div ref={ref} className={className} style={{ ...style, visibility: 'hidden' }} {...props}>
+    <MotionDiv
+      className={className}
+      style={style}
+      initial={initial}
+      animate={animateOnMount ? target : undefined}
+      whileInView={animateOnMount ? undefined : target}
+      viewport={animateOnMount ? undefined : { once: true, amount: viewportAmount }}
+      {...props}
+    >
       {children}
-    </div>
+    </MotionDiv>
   );
 };
 

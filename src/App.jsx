@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { useInView, useMotionValueEvent, useScroll } from 'framer-motion'
+import { useInView, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion'
 import { AnimatePresence, motion } from "framer-motion";
 import styled from 'styled-components';
 import './App.css'
+import useSmoothScroll from './hooks/useSmoothScroll';
 import AnimatedContent from './components/AnimatedContent';
 import TiltedCard from './components/TiltedCard';
 import SkillsSlider from './components/SkillsSlider';
@@ -504,14 +505,14 @@ const initialContactForm = {
 };
 
 const sectionRevealProps = {
-  distance: 110,
+  distance: 140,
   direction: 'vertical',
-  duration: 0.9,
-  ease: 'power3.out',
+  duration: 0.65,
+  ease: 'easeInOut',
   initialOpacity: 0,
   animateOpacity: true,
-  scale: 0.96,
-  threshold: 0.18,
+  scale: 1,
+  viewportAmount: 0.05,
 };
 
 const AboutStatCard = ({ value, label, icon, cardClass, index }) => {
@@ -559,7 +560,15 @@ const AboutStatCard = ({ value, label, icon, cardClass, index }) => {
 };
 
 function App() {
+  const lenisRef = useSmoothScroll();
+  const heroRef = useRef(null);
   const { scrollY } = useScroll();
+  const { scrollYProgress: heroScrollProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroParallaxRaw = useTransform(heroScrollProgress, [0, 1], ['0vh', '16vh']);
+  const heroParallaxY = useSpring(heroParallaxRaw, { stiffness: 100, damping: 24, mass: 0.4 });
   const [hidden, setHidden] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [flippedProjects, setFlippedProjects] = useState({});
@@ -593,7 +602,12 @@ function App() {
     event.preventDefault();
     const section = document.querySelector(targetId);
     if (section) {
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (lenisRef.current) {
+        const navOffset = window.innerWidth <= 768 ? -60 : -72;
+        lenisRef.current.scrollTo(section, { offset: navOffset });
+      } else {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
       setMobileMenuOpen(false);
     }
   };
@@ -715,47 +729,53 @@ function App() {
         </div>
       </MotionNav>
 
-      <section id="home" className="hero">
+      <section id="home" className="hero" ref={heroRef}>
         <div className="hero-background">
           <ShaderBackground />
         </div>
-        <AnimatedContent className="section-reveal hero-reveal" {...sectionRevealProps} distance={80} threshold={0.05} delay={0.1}>
+        <MotionDiv className="section-reveal hero-reveal" style={{ y: heroParallaxY }}>
           <div className="hero-container">
             <div className="hero-content">
-              <h1 className="hero-title">
-                <div className="hero-heading">
-                  <div className="hero-intro">Hi, I'm</div>
-                  <div className="hero-name">
-                    <Typewriter
-                      className="highlight"
-                      text={["Zahid Mondal"]}
-                      speed={160}
-                      startDelay={650}
-                      cursor="_"
-                      loop={false}
-                    />
+              <AnimatedContent animateOnMount distance={80} duration={0.6} delay={0} ease="easeInOut">
+                <h1 className="hero-title">
+                  <div className="hero-heading">
+                    <div className="hero-intro">Hi, I'm</div>
+                    <div className="hero-name">
+                      <Typewriter
+                        className="highlight"
+                        text={["Zahid Mondal"]}
+                        speed={160}
+                        startDelay={650}
+                        cursor="_"
+                        loop={false}
+                      />
+                    </div>
                   </div>
+                </h1>
+                <div className="hero-subtitle hero-subtitle--animated">
+                  <AnimatedText text="Web Developer & AI/ML Learner" />
                 </div>
-              </h1>
-              <div className="hero-subtitle hero-subtitle--animated">
-                <AnimatedText text="Web Developer & AI/ML Learner" />
-              </div>
-              <p className="hero-description">
-                CSE student at Adamas University. I build clean, user-friendly websites and I'm exploring AI/ML to combine creativity with problem solving.
-              </p>
-              <div className="hero-buttons">
-                <HeroButton href="#projects" $variant="primary">View My Work</HeroButton>
-                <HeroButton href="#contact" $variant="success">Get In Touch</HeroButton>
-                <HeroButton href="/projects/Resume_Updated_9-11-2025.pdf" $variant="accent" target="_blank" rel="noreferrer">My Resume</HeroButton>
-              </div>
+              </AnimatedContent>
+              <AnimatedContent animateOnMount distance={80} duration={0.6} delay={0.2} ease="easeInOut">
+                <p className="hero-description">
+                  CSE student at Adamas University. I build clean, user-friendly websites and I'm exploring AI/ML to combine creativity with problem solving.
+                </p>
+              </AnimatedContent>
+              <AnimatedContent animateOnMount distance={80} duration={0.6} delay={0.4} ease="easeInOut">
+                <div className="hero-buttons">
+                  <HeroButton href="#projects" $variant="primary" onClick={(event) => handleNavClick(event, '#projects')}>View My Work</HeroButton>
+                  <HeroButton href="#contact" $variant="success" onClick={(event) => handleNavClick(event, '#contact')}>Get In Touch</HeroButton>
+                  <HeroButton href="/projects/Resume_Updated_9-11-2025.pdf" $variant="accent" target="_blank" rel="noreferrer">My Resume</HeroButton>
+                </div>
+              </AnimatedContent>
             </div>
-            <div className="hero-image">
+            <AnimatedContent className="hero-image" animateOnMount distance={100} duration={0.8} delay={0.3} ease="easeInOut">
               <div className="profile-rings-wrapper">
                 <img src="/photo/Picsart_25-12-29_01-18-55-794.png" alt="Zahid Mondal" className="profile-image"/>
               </div>
-            </div>
+            </AnimatedContent>
           </div>
-        </AnimatedContent>
+        </MotionDiv>
       </section>
 
       <section id="about" className="about">
@@ -861,6 +881,30 @@ function App() {
                 </button>
               </div>
             )}
+
+            <AnimatedContent className="projects-cta" distance={80} duration={0.6} delay={0.1} ease="easeInOut">
+              <p className="projects-cta-title">
+                Focusing on backend systems engineering, developer tools, and production applications.
+              </p>
+              <p className="projects-cta-sub">
+                Visit my GitHub to explore repositories and open-source contributions{' '}
+                <a
+                  href="https://github.com/Zahid9985?tab=repositories"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="projects-cta-github"
+                >
+                  GitHub
+                </a>
+              </p>
+              <a
+                href="#contact"
+                className="projects-cta-contact"
+                onClick={(event) => handleNavClick(event, '#contact')}
+              >
+                Get in touch
+              </a>
+            </AnimatedContent>
           </div>
         </AnimatedContent>
       </section>

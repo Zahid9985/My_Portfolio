@@ -1,26 +1,37 @@
 import { useEffect, useRef } from 'react';
+import Lenis from 'lenis';
 
 export default function useSmoothScroll() {
-  const smootherRef = useRef(null);
+  const lenisRef = useRef(null);
 
   useEffect(() => {
-    const gsap = window.gsap;
-    const ScrollSmoother = window.ScrollSmoother;
-    if (gsap && ScrollSmoother) {
-      try {
-        gsap.registerPlugin(ScrollSmoother);
-        smootherRef.current = ScrollSmoother.create({ smooth: 1, effects: true });
-      } catch {
-        console.warn('ScrollSmoother init failed, fallback to native scroll');
-      }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
     }
+
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+    });
+
+    lenisRef.current = lenis;
+    let rafId = 0;
+
+    function raf(time) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+
+    rafId = requestAnimationFrame(raf);
+
     return () => {
-      if (smootherRef.current && smootherRef.current.kill) {
-        try { smootherRef.current.kill(); } catch { /* ignore */ }
-        smootherRef.current = null;
-      }
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
-  return smootherRef;
+  return lenisRef;
 }
