@@ -80,6 +80,8 @@ const ProjectCardWithTilt = ({
   githubLink,
   liveLabel = 'Live Demo',
   githubLabel = 'GitHub',
+  workflow,
+  onViewDetails,
   isFlipped,
   onFlip,
 }) => {
@@ -136,6 +138,18 @@ const ProjectCardWithTilt = ({
             <div className="project-links">
               <ProjectAction href={liveLink} className="btn btn-small">{liveLabel}</ProjectAction>
               <ProjectAction href={githubLink} className="btn btn-small btn-outline">{githubLabel}</ProjectAction>
+              {workflow?.length > 0 && (
+                <button
+                  type="button"
+                  className="btn btn-small btn-outline project-workflow-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onViewDetails?.();
+                  }}
+                >
+                  Workflow
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -419,6 +433,54 @@ const PROJECT_PREVIEW_LIMIT = 4;
 
 const PROJECTS = [
   {
+    imageSrc: '/projects/applywise.png',
+    altText: 'ApplyWise AI Resume Analyzer & Resume Builder interface',
+    title: 'ApplyWise — AI Resume Analyzer & Resume Builder',
+    description: 'A full-stack MERN application that analyzes a resume against a target job description, identifies fit gaps, generates a factual tailored resume with Google Gemini, and exports an editable ATS-friendly resume as a PDF.',
+    tech: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'MongoDB', 'Google Gemini', 'Puppeteer'],
+    liveLink: 'https://ai-resume-builder-five-tau.vercel.app/',
+    githubLink: 'https://github.com/Zahid9985/ai-resume-builder.git',
+    liveLabel: 'Live Demo',
+    githubLabel: 'GitHub',
+    workflow: [
+      {
+        step: 'Step 1',
+        title: 'Upload Resume',
+        detail: 'The user uploads a PDF or DOCX resume. The backend validates MIME type and file size, stores the upload temporarily, extracts text, rejects unsupported/scanned files when text extraction is insufficient, and deletes the temporary file.',
+      },
+      {
+        step: 'Step 2',
+        title: 'Enter Job Description',
+        detail: 'The user pastes a target job description. The backend validates minimum length before sending the content to AI analysis.',
+      },
+      {
+        step: 'Step 3',
+        title: 'AI Resume Analysis',
+        detail: 'Gemini compares the extracted resume text and job description. The application also calculates a deterministic keyword coverage estimate. The AI returns matched skills, missing skills, relevant experience, missing requirements, strengths, weaknesses, ATS recommendations, improvement suggestions, and a match-score rationale.',
+      },
+      {
+        step: 'Step 4',
+        title: 'Analysis Dashboard',
+        detail: 'The frontend displays the estimated match score, matched skills, gaps, strengths, weaknesses, and recommendations. The score is explicitly presented as an estimate, not an official ATS result.',
+      },
+      {
+        step: 'Step 5',
+        title: 'AI Resume Generation',
+        detail: 'The user clicks Generate Tailored Resume. Gemini creates a structured resume draft using only information supported by the original resume. The generated response is validated before the frontend receives it.',
+      },
+      {
+        step: 'Step 6',
+        title: 'Resume Builder',
+        detail: 'The user edits personal information and resume sections, selects a template, and previews the resume in a live A4 layout.',
+      },
+      {
+        step: 'Step 7',
+        title: 'PDF Export',
+        detail: 'The final resume JSON is sent to the backend. Puppeteer renders an ATS-friendly HTML/CSS template and returns a PDF download.',
+      },
+    ],
+  },
+  {
     imageSrc: erpDashboardImage,
     images: [
       { src: erpDashboardImage, alt: 'Internship ERP monthly admissions dashboard' },
@@ -574,6 +636,7 @@ function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [flippedProjects, setFlippedProjects] = useState({});
   const [showAllProjects, setShowAllProjects] = useState(false);
+  const [activeProject, setActiveProject] = useState(null);
   const [contactForm, setContactForm] = useState(initialContactForm);
   const [contactStatus, setContactStatus] = useState({ type: '', message: '' });
   const [isSending, setIsSending] = useState(false);
@@ -598,6 +661,20 @@ function App() {
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  useEffect(() => {
+    if (!activeProject) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setActiveProject(null);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activeProject]);
 
   const handleNavClick = (event, targetId) => {
     event.preventDefault();
@@ -716,7 +793,14 @@ function App() {
       >
         <div className="nav-container">
           <div className="nav-logo">
-            {/* <a href="#home">Zahid Mondal</a> */}
+            <a
+              href="#home"
+              className="nav-logo-link"
+              aria-label="Zahid Mondal Home"
+              onClick={(event) => handleNavClick(event, '#home')}
+            >
+              <img src="/logo_new.png" alt="ZM Logo" className="nav-logo-img" />
+            </a>
           </div>
           <ul className={`nav-menu ${mobileMenuOpen ? 'active' : ''}`}>
             {NAV_ITEMS.map((item) => (
@@ -877,6 +961,8 @@ function App() {
                       githubLink={project.githubLink}
                       liveLabel={project.liveLabel}
                       githubLabel={project.githubLabel}
+                      workflow={project.workflow}
+                      onViewDetails={() => setActiveProject(project)}
                       isFlipped={Boolean(flippedProjects[project.title])}
                       onFlip={() => toggleProjectFlip(project.title)}
                     />
@@ -1016,6 +1102,81 @@ function App() {
           <p>© 2025 Zahid Mondal. All rights reserved.</p>
         </div>
       </footer>
+
+      <AnimatePresence>
+        {activeProject && (
+          <MotionDiv
+            className="project-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setActiveProject(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+          >
+            <MotionDiv
+              className="project-modal"
+              data-lenis-prevent
+              initial={{ opacity: 0, y: 28, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.96 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="project-modal-close"
+                aria-label="Close project details"
+                onClick={() => setActiveProject(null)}
+              >
+                &times;
+              </button>
+
+              <div className="project-modal-cover">
+                <img src={activeProject.imageSrc} alt={activeProject.altText} />
+              </div>
+
+              <div className="project-modal-body">
+                <h3 id="project-modal-title">{activeProject.title}</h3>
+                <p className="project-modal-desc">{activeProject.description}</p>
+
+                <div className="project-tech">
+                  {activeProject.tech.map((t) => (
+                    <span key={t}>{t}</span>
+                  ))}
+                </div>
+
+                <div className="project-links project-modal-links">
+                  <ProjectAction href={activeProject.liveLink} className="btn btn-small">
+                    {activeProject.liveLabel || 'Live Demo'}
+                  </ProjectAction>
+                  <ProjectAction href={activeProject.githubLink} className="btn btn-small btn-outline">
+                    {activeProject.githubLabel || 'GitHub'}
+                  </ProjectAction>
+                </div>
+
+                {activeProject.workflow?.length > 0 && (
+                  <div className="project-workflow">
+                    <h4>User Workflow</h4>
+                    <ol className="project-workflow-list">
+                      {activeProject.workflow.map((item) => (
+                        <li key={item.step} className="project-workflow-step">
+                          <span className="project-workflow-badge">{item.step}</span>
+                          <div>
+                            <h5>{item.title}</h5>
+                            <p>{item.detail}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+              </div>
+            </MotionDiv>
+          </MotionDiv>
+        )}
+      </AnimatePresence>
     </>
   )
 }
